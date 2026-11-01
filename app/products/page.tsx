@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { PageHero } from "@/components/page-hero";
 import { ProductsClient } from "./products-client";
+import { FEATURED_SLUGS } from "@/lib/featured-products";
+import { FeaturedBanners } from "@/components/featured/featured-banners";
 
 export const revalidate = 60;
 
@@ -46,7 +48,10 @@ export default async function ProductsPage() {
     ).length,
   };
 
-  const serializedProducts = products.map((p) => ({
+  // 公開プロダクトは上のバナーで出すので、一覧（フィルタ・テーブル）からは外す
+  const serializedProducts = products
+    .filter((p) => !FEATURED_SLUGS.includes(p.slug))
+    .map((p) => ({
     slug: p.slug,
     name: p.name,
     description: p.description,
@@ -86,12 +91,27 @@ export default async function ProductsPage() {
         </div>
       </div>
 
+      {/* Featured: LP・規約まで揃えて公開しているプロダクト */}
+      <section className="space-y-4">
+        <SectionHeading
+          title="公開中のプロダクト"
+          description="LP・利用規約・プライバシーポリシーを整えて、一般公開しているプロダクトです。"
+        />
+        <FeaturedBanners detailSlugs={products.map((p) => p.slug)} />
+      </section>
+
       {/* Filter and grid (client) — break out of padding for wider layout */}
-      <div className="-mx-4 sm:-mx-6 px-4 sm:px-6">
-        <Suspense fallback={null}>
-          <ProductsClient products={serializedProducts} />
-        </Suspense>
-      </div>
+      <section className="space-y-4">
+        <SectionHeading
+          title="そのほかの制作物"
+          description="開発中・試作中のものも含めた、個人開発の記録です。"
+        />
+        <div className="-mx-4 sm:-mx-6 px-4 sm:px-6">
+          <Suspense fallback={null}>
+            <ProductsClient products={serializedProducts} />
+          </Suspense>
+        </div>
+      </section>
 
       {/* Past works archive */}
       <Link
@@ -108,6 +128,24 @@ export default async function ProductsPage() {
           →
         </span>
       </Link>
+    </div>
+  );
+}
+
+function SectionHeading({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center gap-3">
+        <h2 className="text-lg font-bold font-heading shrink-0">{title}</h2>
+        <div className="flex-1 h-px bg-border" />
+      </div>
+      <p className="text-xs text-muted-foreground">{description}</p>
     </div>
   );
 }
