@@ -11,6 +11,7 @@ import { getAllPosts } from "@/lib/posts";
 import { PostCard } from "@/components/post-card";
 import { ReleaseCard } from "@/components/release-card";
 import { ScreenshotGallery } from "@/components/product/screenshot-gallery";
+import { getFeaturedProduct } from "@/lib/featured-products";
 import {
   STATUS_LABELS,
   CATEGORY_LABELS,
@@ -101,6 +102,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const relatedPosts = allPosts.filter((post) => post.productSlug === slug);
 
   const hasImages = product.images.length > 0;
+  const featured = getFeaturedProduct(product.slug);
 
   const releasesWithHtml = await Promise.all(
     product.releases.map(async (r) => ({
@@ -154,14 +156,28 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </div>
 
         {/* CTA Buttons */}
-        {(product.productUrl || product.repositoryUrl) && (
+        {(featured || product.productUrl || product.repositoryUrl) && (
           <div className="flex gap-3 flex-wrap">
+            {featured && (
+              <a
+                href={featured.lpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                公式サイトを見る ↗
+              </a>
+            )}
             {product.productUrl && (
               <a
                 href={product.productUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                  featured
+                    ? "border border-border text-foreground hover:bg-muted"
+                    : "bg-primary text-primary-foreground hover:bg-primary/90"
+                }`}
               >
                 アプリを開く
               </a>
@@ -177,6 +193,28 @@ export default async function ProductDetailPage({ params }: PageProps) {
               </a>
             )}
           </div>
+        )}
+
+        {featured && (
+          <p className="text-xs text-muted-foreground">
+            <a
+              href={featured.termsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              利用規約
+            </a>
+            <span className="mx-2">·</span>
+            <a
+              href={featured.privacyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              プライバシーポリシー
+            </a>
+          </p>
         )}
 
         {/* Meta row: stacks + release date */}

@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { STATUS_LABELS, STATUS_COLORS } from "@/lib/product-constants";
 import { PostCard } from "@/components/post-card";
 import { PROFILE_LINKS } from "@/lib/constants";
+import { FEATURED_SLUGS } from "@/lib/featured-products";
+import { FeaturedBanners } from "@/components/featured/featured-banners";
 
 export const metadata: Metadata = {
   title: {
@@ -25,16 +27,17 @@ export default async function Home() {
   const posts = getAllPosts();
   const recentPosts = posts.slice(0, 8);
 
-  const recentProducts = await prisma.product.findMany({
-    where: { isPublic: true },
+  // 公開プロダクト（ZUMI / Clipnote / ツケカン）はバナーで出すので、
+  // 「ほかの制作物」からは外す（lib/featured-products.ts）
+  const otherProducts = await prisma.product.findMany({
+    where: { isPublic: true, slug: { notIn: [...FEATURED_SLUGS] } },
     orderBy: { sortOrder: "asc" },
-    take: 6,
+    take: 4,
     select: {
       slug: true,
       name: true,
       description: true,
       status: true,
-      stacks: true,
       iconUrl: true,
       themeColor: true,
     },
@@ -111,80 +114,82 @@ export default async function Home() {
       <div className="h-px bg-border" />
 
       {/* ── Products ──────────────────────────────────────── */}
-      {recentProducts.length > 0 && (
-        <section className="space-y-5">
-          <div className="flex items-center justify-between">
+      <section className="space-y-5">
+        <div className="flex items-end justify-between gap-4">
+          <div className="space-y-1">
             <h2 className="text-xl font-bold font-heading">Products</h2>
-            <Link
-              href="/products"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              すべて見る →
-            </Link>
+            <p className="text-xs text-muted-foreground">
+              一般公開しているプロダクト。どれも無料ではじめられます。
+            </p>
           </div>
+          <Link
+            href="/products"
+            className="shrink-0 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            すべて見る →
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {recentProducts.map((product) => (
-              <Link
-                key={product.slug}
-                href={`/products/${product.slug}`}
-                className="group flex gap-4 p-4 bg-card border border-border rounded-lg hover:border-foreground/30 transition-colors overflow-hidden"
-              >
-                <div
-                  className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-sm font-semibold font-heading"
-                  style={{
-                    backgroundColor: product.themeColor
-                      ? `${product.themeColor}20`
-                      : "var(--color-muted)",
-                    color: product.themeColor ?? undefined,
-                  }}
+        <FeaturedBanners detailSlugs={Object.keys(productMap)} />
+
+        {otherProducts.length > 0 && (
+          <div className="space-y-3 pt-4">
+            <div className="flex items-center gap-3">
+              <h3 className="text-sm font-bold font-heading shrink-0">
+                ほかの制作物
+              </h3>
+              <div className="flex-1 h-px bg-border" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {otherProducts.map((product) => (
+                <Link
+                  key={product.slug}
+                  href={`/products/${product.slug}`}
+                  className="group flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5 hover:border-foreground/30 transition-colors"
                 >
-                  {product.iconUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={product.iconUrl}
-                      alt={product.name}
-                      className="w-9 h-9 object-contain"
-                    />
-                  ) : (
-                    product.name.charAt(0)
-                  )}
-                </div>
-
-                <div className="flex-1 min-w-0 space-y-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
-                    >
-                      {STATUS_LABELS[product.status] ?? product.status}
-                    </span>
+                  <div
+                    className="w-9 h-9 rounded-lg overflow-hidden shrink-0 flex items-center justify-center text-xs font-semibold font-heading"
+                    style={{
+                      backgroundColor: product.themeColor
+                        ? `${product.themeColor}20`
+                        : "var(--color-muted)",
+                      color: product.themeColor ?? undefined,
+                    }}
+                  >
+                    {product.iconUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={product.iconUrl}
+                        alt=""
+                        className="w-6 h-6 object-contain"
+                      />
+                    ) : (
+                      product.name.charAt(0)
+                    )}
                   </div>
-                  <h3 className="font-semibold font-heading leading-snug">
-                    {product.name}
-                  </h3>
-                  {product.description && (
-                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
-                  )}
-                  {product.stacks.length > 0 && (
-                    <div className="flex flex-wrap gap-1">
-                      {product.stacks.slice(0, 4).map((stack) => (
-                        <span
-                          key={stack}
-                          className="text-[10px] px-1.5 py-0.5 bg-muted rounded text-muted-foreground"
-                        >
-                          {stack}
-                        </span>
-                      ))}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate text-sm font-semibold font-heading">
+                        {product.name}
+                      </span>
+                      <span
+                        className={`shrink-0 inline-flex items-center rounded-full px-1.5 py-px text-[10px] font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
+                      >
+                        {STATUS_LABELS[product.status] ?? product.status}
+                      </span>
                     </div>
-                  )}
-                </div>
-              </Link>
-            ))}
+                    {product.description && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        {product.description}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {/* ── Divider ───────────────────────────────────────── */}
       <div className="h-px bg-border" />
