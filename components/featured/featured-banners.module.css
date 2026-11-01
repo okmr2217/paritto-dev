@@ -1,0 +1,456 @@
+/*
+ * 公開プロダクト（ZUMI / Clipnote / ツケカン）のバナー。
+ * 配色は各 LP の CSS 変数をそのまま写している。LP 側の配色を変えたら、ここも合わせる。
+ *   ZUMI      : ZUMI/apps/web/app/lp.css
+ *   Clipnote  : clipnote/apps/web/src/app/globals.css
+ *   ツケカン  : tukekan/src/app/globals.css
+ * paritto.dev のテーマ切替（next-themes の .dark）に合わせてバナーも暗くする。
+ */
+
+.banner {
+  --b-bg: #fff;
+  --b-surface: #fff;
+  --b-sunken: #f4f4f4;
+  --b-ink: #111;
+  --b-ink-soft: #666;
+  --b-line: #e5e5e5;
+  --b-accent: #111;
+  --b-accent-fg: #fff;
+  --b-accent-soft: rgba(0, 0, 0, 0.08);
+  --b-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px -14px rgba(0, 0, 0, 0.25);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid var(--b-line);
+  background: var(--b-bg);
+  color: var(--b-ink);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--b-shadow);
+}
+
+.banner:has(.primaryLink:focus-visible) {
+  outline: 2px solid var(--b-accent);
+  outline-offset: 3px;
+}
+
+.primaryLink:focus-visible {
+  outline: none;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: var(--b-accent);
+  color: var(--b-accent-fg);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.55rem 1.1rem;
+  box-shadow: 0 6px 16px -8px var(--b-accent);
+}
+
+.ctaArrow {
+  transition: transform 0.2s ease;
+}
+
+.banner:hover .ctaArrow {
+  transform: translate(2px, -2px);
+}
+
+.softText {
+  color: var(--b-ink-soft);
+}
+
+.accentText {
+  color: var(--b-accent);
+}
+
+.surface {
+  background: var(--b-surface);
+  border: 1px solid var(--b-line);
+}
+
+.sunken {
+  background: var(--b-sunken);
+}
+
+.line {
+  border-color: var(--b-line);
+}
+
+/* 右側のモック。下端をバナーの外へはみ出させて「画面の一部」に見せる */
+.visual {
+  position: relative;
+  min-height: 15rem;
+}
+
+.visualInner {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner:hover .visualInner {
+  transform: translateY(-6px);
+}
+
+/* ─── ZUMI ─────────────────────────────────────────────── */
+
+.zumi {
+  --b-bg: #faf6ef;
+  --b-surface: #ffffff;
+  --b-sunken: #f4eee0;
+  --b-ink: #2b2620;
+  --b-ink-soft: #8a8072;
+  --b-line: #e7dfce;
+  --b-accent: #c8402a;
+  --b-accent-fg: #fdf6ec;
+  --b-accent-soft: rgba(200, 64, 42, 0.1);
+  --b-warn: #b07a2e;
+  --b-warn-bg: #f3e6ce;
+  --b-shadow: 0 1px 2px rgba(43, 38, 32, 0.06), 0 14px 32px -14px rgba(43, 38, 32, 0.3);
+  font-family: var(--font-zumi), var(--font-noto-sans-jp), sans-serif;
+}
+
+:global(.dark) .zumi {
+  --b-bg: #1c1a17;
+  --b-surface: #252320;
+  --b-sunken: #161412;
+  --b-ink: #ece7df;
+  --b-ink-soft: #aaa397;
+  --b-line: rgba(236, 231, 223, 0.12);
+  --b-accent: #e2664a;
+  --b-accent-fg: #fdf6ec;
+  --b-accent-soft: rgba(226, 102, 74, 0.16);
+  --b-warn: #d9a855;
+  --b-warn-bg: rgba(217, 168, 85, 0.14);
+  --b-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* 和紙の地紋（ZUMI の LP と同じノイズ） */
+.zumi::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+:global(.dark) .zumi::before {
+  mix-blend-mode: overlay;
+}
+
+.zumiHeading {
+  font-family: var(--font-zumi), sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.zumiEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--b-accent);
+}
+
+.zumiEyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--b-accent);
+}
+
+.zumiSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 6px;
+  border: 1.6px solid var(--b-accent);
+  color: var(--b-accent);
+  font-family: var(--font-zumi-stamp), serif;
+  font-size: 1rem;
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+/* 背景に大きく押した朱印 */
+.zumiBigStamp {
+  position: absolute;
+  left: 38%;
+  bottom: -4.5rem;
+  z-index: -1;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  border: 6px solid var(--b-accent);
+  color: var(--b-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-zumi-stamp), serif;
+  font-size: 7rem;
+  line-height: 1;
+  opacity: 0.08;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.hanko {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2.2px solid var(--b-accent);
+  color: var(--b-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-zumi-stamp), serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 1px var(--b-accent-soft);
+}
+
+.banner:hover .hankoAnimated {
+  animation: zumi-stampdown 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes zumi-stampdown {
+  0% {
+    transform: scale(1.7) rotate(-16deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.92) rotate(-4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+    opacity: 1;
+  }
+}
+
+.tapEmpty {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--b-line);
+}
+
+.warnBadge {
+  display: inline-flex;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: var(--b-warn-bg);
+  color: var(--b-warn);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.warnText {
+  color: var(--b-warn);
+}
+
+.progressTrack {
+  height: 5px;
+  border-radius: 4px;
+  background: var(--b-line);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--b-accent);
+}
+
+/* ─── Clipnote ─────────────────────────────────────────── */
+
+.clipnote {
+  --b-bg: #f3f1ec;
+  --b-surface: #ffffff;
+  --b-sunken: #ece8e1;
+  --b-ink: #241f19;
+  --b-ink-soft: #8b8172;
+  --b-line: #dfd9ce;
+  --b-accent: #c1503a;
+  --b-accent-fg: #ffffff;
+  --b-accent-soft: rgba(193, 80, 58, 0.1);
+  --b-shadow: 0 1px 2px rgba(43, 35, 32, 0.06), 0 14px 32px -16px rgba(43, 35, 32, 0.3);
+  font-family: var(--font-clipnote), var(--font-noto-sans-jp), sans-serif;
+}
+
+:global(.dark) .clipnote {
+  --b-bg: #0a0c0e;
+  --b-surface: #0e1114;
+  --b-sunken: #12161a;
+  --b-ink: #e4e8ef;
+  --b-ink-soft: #7a8390;
+  --b-line: #1c2027;
+  --b-accent: #e2896d;
+  --b-accent-fg: #150c07;
+  --b-accent-soft: rgba(226, 137, 109, 0.14);
+  --b-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 32px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* 方眼ノート風の罫線 */
+.clipnote::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--b-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--b-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.45;
+  mask-image: linear-gradient(115deg, transparent 35%, #000 75%);
+}
+
+.clipnoteHeading {
+  font-family: var(--font-clipnote), var(--font-noto-sans-jp), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.clipnoteWordmark {
+  font-family: var(--font-clipnote), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.bubble {
+  background: var(--b-accent);
+  color: var(--b-accent-fg);
+  border-radius: 1rem 0.25rem 1rem 1rem;
+}
+
+.formatBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  border-radius: 0.375rem;
+  padding: 1px 6px;
+  background: var(--b-bg);
+  color: var(--b-ink-soft);
+  border: 1px solid var(--b-line);
+}
+
+/* ─── ツケカン ─────────────────────────────────────────── */
+
+.tukekan {
+  --b-bg: #ffffff;
+  --b-surface: #ffffff;
+  --b-sunken: oklch(0.97 0 0);
+  --b-ink: oklch(0.145 0 0);
+  --b-ink-soft: oklch(0.556 0 0);
+  --b-line: oklch(0.922 0 0);
+  --b-accent: oklch(0.596 0.172 162);
+  --b-accent-fg: #ffffff;
+  --b-accent-soft: oklch(0.596 0.172 162 / 0.1);
+  --b-orange: #e07326;
+  --b-credit: #059669;
+  --b-debt: #dc2626;
+  --b-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 14px 32px -16px oklch(0.596 0.172 162 / 0.45);
+  font-family: var(--font-noto-sans-jp), sans-serif;
+}
+
+:global(.dark) .tukekan {
+  --b-bg: oklch(0.17 0 0);
+  --b-surface: oklch(0.205 0 0);
+  --b-sunken: oklch(0.269 0 0);
+  --b-ink: oklch(0.985 0 0);
+  --b-ink-soft: oklch(0.708 0 0);
+  --b-line: oklch(1 0 0 / 10%);
+  --b-accent: oklch(0.696 0.17 162.48);
+  --b-accent-fg: oklch(0.145 0 0);
+  --b-accent-soft: oklch(0.696 0.17 162.48 / 0.16);
+  --b-credit: #34d399;
+  --b-debt: #f87171;
+  --b-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 32px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* エメラルドのやわらかい光（右上） */
+.tukekan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 80% at 100% 0%, var(--b-accent-soft), transparent 70%),
+    radial-gradient(40% 50% at 70% 100%, rgba(224, 115, 38, 0.08), transparent 70%);
+}
+
+.tukekanLogo {
+  font-family: var(--font-tukekan), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--b-accent);
+}
+
+.tukekanOrange {
+  color: var(--b-orange);
+}
+
+.tukekanHeading {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.credit {
+  color: var(--b-credit);
+}
+
+.debt {
+  color: var(--b-debt);
+}
+
+.highlightRow {
+  box-shadow: 0 0 0 2px var(--b-accent-soft);
+  border-color: var(--b-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .visualInner,
+  .ctaArrow {
+    transition: none;
+  }
+  .banner:hover,
+  .banner:hover .visualInner,
+  .banner:hover .ctaArrow {
+    transform: none;
+  }
+  .banner:hover .hankoAnimated {
+    animation: none;
+  }
+}
