@@ -21,13 +21,6 @@ export interface FeaturedProduct {
 
 export const FEATURED_PRODUCTS: FeaturedProduct[] = [
   {
-    slug: "zumi",
-    name: "ZUMI",
-    lpUrl: "https://zumi.paritto.dev/",
-    termsUrl: "https://zumi.paritto.dev/terms",
-    privacyUrl: "https://zumi.paritto.dev/privacy",
-  },
-  {
     slug: "clipnote",
     name: "Clipnote",
     lpUrl: "https://clipnote.paritto.dev/",
@@ -40,6 +33,13 @@ export const FEATURED_PRODUCTS: FeaturedProduct[] = [
     lpUrl: "https://tukekan.paritto.dev/",
     termsUrl: "https://tukekan.paritto.dev/terms",
     privacyUrl: "https://tukekan.paritto.dev/privacy",
+  },
+  {
+    slug: "zumi",
+    name: "ZUMI",
+    lpUrl: "https://zumi.paritto.dev/",
+    termsUrl: "https://zumi.paritto.dev/terms",
+    privacyUrl: "https://zumi.paritto.dev/privacy",
   },
 ];
 
