@@ -32,7 +32,6 @@ export default async function Home() {
   const otherProducts = await prisma.product.findMany({
     where: { isPublic: true, slug: { notIn: [...FEATURED_SLUGS] } },
     orderBy: { sortOrder: "asc" },
-    take: 4,
     select: {
       slug: true,
       name: true,
