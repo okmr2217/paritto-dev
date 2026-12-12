@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "stockee",
+  "name": "Stockee",
+  "description": "+1/-1 ボタンでワンタップ更新できる、家族・ルームメイト向け日用品在庫管理アプリ",
+  "longDescription": "家庭の日用品の在庫をシンプルに管理できる Web アプリ。+1/-1 ボタンでワンタップ更新でき、閾値を設定すると補充タイミングを警告で知らせてくれる。カテゴリ分類・グループ共有（家族・ルームメイト対応）・D&D 並び替えにも対応している。",
+  "category": "APP",
+  "status": "PAUSED",
+  "statusHistory": [
+    {
+      "from": "ACTIVE",
+      "to": "PAUSED",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    },
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2025-12-28",
+      "note": "公開"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2025-12-26",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Prisma", "Supabase", "Better Auth", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/stockee",
+  "productUrl": "https://stockee.paritto.dev/",
+  "startedAt": "2025-12-26",
+  "releasedAt": "2025-12-28",
+  "themeColor": "#5ea500",
+  "icon": "/products/stockee/icon.png",
+  "images": [
+    {
+      "src": "/products/stockee/209ba3ac.png",
+      "alt": "在庫一覧（PC）",
+      "device": "pc",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/stockee/7a4e3c16.png",
+      "alt": "アイテム追加フォーム（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/stockee/96321c4e.png",
+      "alt": "アイテム編集フォーム（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/stockee/26fd2a24.png",
+      "alt": "グループ作成（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/stockee/83d78928.png",
+      "alt": "設定（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/stockee/e6e7e53c.png",
+      "alt": "在庫一覧（モバイル）",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 10
+}

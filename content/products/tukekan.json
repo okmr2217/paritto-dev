@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "tukekan",
+  "name": "ツケカン",
+  "description": "友人・グループ間の立替・貸し借りを記録し、精算額を自動計算する Web アプリ",
+  "longDescription": "友達との飲み代や旅行の立替など、貸し借りを気軽に記録・管理できる Web アプリ。相手ごとの残高を一目で把握でき、URL 共有機能で相手とスムーズに精算情報を共有できる。キーボードショートカットにも対応し、PC からも快適に操作できる。",
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2025-12-23",
+      "note": "リリース"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2025-12-22",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Drizzle", "Cloudflare", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/tukekan",
+  "productUrl": "https://tukekan.paritto.dev/",
+  "startedAt": "2025-12-22",
+  "releasedAt": "2025-12-23",
+  "themeColor": "#1aa76e",
+  "icon": "/products/tukekan/icon.png",
+  "images": [
+    {
+      "src": "/products/tukekan/24ab8856.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/6a3fbd7e.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/6f0e2dfb.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/68a280c0.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/fbcaa6b4.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/b51a4992.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/b6632021.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/b1c2274e.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/728410c7.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/323bc7ab.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/tukekan/3bec59d3.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 2
+}

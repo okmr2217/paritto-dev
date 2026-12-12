@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "feed",
+  "name": "Feed",
+  "description": "RSS で集めた日英の記事を AI が興味に合わせて採点して並べる、個人用の記事レコメンドアプリ",
+  "longDescription": "feed は、YouTube のホームのように「いまの自分に合う記事」をテキストのリストで並べる、自分専用の記事レコメンドアプリです。はてなブックマークや Hacker News、個人ブログなど約30の RSS から日本語と英語の記事を集めます。集めた記事は、興味プロフィールをもとに Claude が関連度を採点し、おすすめ理由を1行で添えます。並べるのは新着だけではありません。公開から時間がたった名作や、まだ触れていない分野の記事も混ぜるので、流れてくる情報に追われずに読みたいものに出会えます。👍・👎・保存の反応から興味を学び、使うほど並びが自分に寄っていきます。Cloudflare Workers の上で動き、サムネイルを使わない軽い画面なので、スマホでもすぐに読めます。",
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2026-11-04"
+    }
+  ],
+  "stacks": ["Cloudflare Workers", "D1", "Vectorize", "Workflows", "Drizzle", "Claude"],
+  "repositoryUrl": "https://github.com/okmr2217/feed",
+  "productUrl": "https://feed.paritto.dev/",
+  "startedAt": "2026-11-03",
+  "releasedAt": null,
+  "themeColor": null,
+  "icon": null,
+  "images": [],
+  "order": 3
+}

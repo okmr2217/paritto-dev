@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "yarukoto",
+  "name": "Yarukoto",
+  "description": "今日〜1週間の短期タスクに集中できるシンプルなタスク管理 Web アプリ",
+  "longDescription": "多機能になりがちな TODO アプリとは違い、今日〜1週間の短期タスクに絞って集中できる設計が特徴。カテゴリグループでタスクを整理し、キーボードショートカットや予定ビューで素早く作業を把握できる。PWA 対応で、スマートフォンからも快適に使える。",
+  "category": "APP",
+  "status": "PAUSED",
+  "statusHistory": [
+    {
+      "from": "ACTIVE",
+      "to": "PAUSED",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    },
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2026-01-01",
+      "note": "初回リリース（v1.0.0）"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2025-12-31",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Prisma", "Supabase", "Better Auth", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/yarukoto",
+  "productUrl": "https://yarukoto.paritto.dev/",
+  "startedAt": "2025-12-31",
+  "releasedAt": "2026-01-01",
+  "themeColor": "#fb7f20",
+  "icon": "/products/yarukoto/icon.png",
+  "images": [
+    {
+      "src": "/products/yarukoto/d4a3a3b9.png",
+      "alt": "タスク一覧",
+      "device": "pc",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/yarukoto/9c76e470.png",
+      "alt": "タスク追加モーダル",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/3ea9d8d3.png",
+      "alt": "統計 カテゴリタブ",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/91ae37d5.png",
+      "alt": "統計 日次タブ",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/5263e2b5.png",
+      "alt": "カテゴリ管理",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/cba14ec4.png",
+      "alt": "設定",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/4d23d6b1.png",
+      "alt": "ヘルプ",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/4c6e9154.png",
+      "alt": "タスク一覧",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/caf2ff09.png",
+      "alt": "タスク追加モーダル",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/4f9207e2.png",
+      "alt": "統計 カテゴリタブ",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/dc6af9c3.png",
+      "alt": "統計 日次タブ",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/ba76d318.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/yarukoto/1d675622.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 5
+}

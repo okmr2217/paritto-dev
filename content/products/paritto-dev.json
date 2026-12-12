@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "paritto-dev",
+  "name": "paritto.dev",
+  "description": "個人開発の試行錯誤を発信する技術ブログ兼ポートフォリオ。Launchpad と連携してリリース情報を表示",
+  "longDescription": "Next.js で構築した個人開発の技術ブログ。ブログ記事・プロダクト一覧・リリースノートを掲載し、日々の開発のリアルな試行錯誤を発信している。Launchpad と連携してリリース情報を自動表示しており、制作したプロダクトの全体像も確認できる。",
+  "category": "SITE",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2025-12-20",
+      "note": "公開開始"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2025-12-14",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Markdown"],
+  "repositoryUrl": "https://github.com/okmr2217/paritto-dev",
+  "productUrl": "https://paritto.dev/",
+  "startedAt": "2025-12-14",
+  "releasedAt": "2025-12-14",
+  "themeColor": null,
+  "icon": "/products/paritto-dev/icon.png",
+  "images": [
+    {
+      "src": "/products/paritto-dev/ba4eb827.png",
+      "alt": "ホーム（PC）",
+      "device": "pc",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/paritto-dev/9b7c4089.png",
+      "alt": "記事詳細（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/paritto-dev/06db1b63.png",
+      "alt": "Aboutページ（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/paritto-dev/c10444bd.png",
+      "alt": "ホーム（モバイル）",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/paritto-dev/42f73b6d.png",
+      "alt": "記事詳細（モバイル）",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 8
+}

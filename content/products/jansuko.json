@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "jansuko",
+  "name": "じゃんスコ",
+  "description": "点数を入力するだけで精算額・成績統計まで自動計算する麻雀スコア管理アプリ（3人・4人麻雀対応）",
+  "longDescription": "麻雀のゲームごとに点数を入力するだけで、精算額・順位・成績統計まで自動計算する Web アプリ。セクション（セッション）管理やプレイヤー統計（勝率・平均順位・通算収支）にも対応し、3人・4人麻雀どちらでも使える。",
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2026-01-15",
+      "note": "初回リリース（v1.0.0）"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2025-12-18",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Prisma", "Supabase", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/jansuko",
+  "productUrl": "https://jansuko.paritto.dev/",
+  "startedAt": "2025-12-18",
+  "releasedAt": "2026-01-15",
+  "themeColor": "#6cae18",
+  "icon": "/products/jansuko/icon.png",
+  "images": [
+    {
+      "src": "/products/jansuko/03bad1eb.png",
+      "alt": "ホーム - セッション一覧（PC）",
+      "device": "pc",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/jansuko/e18aae25.png",
+      "alt": "セッション詳細（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/jansuko/de7c93f9.png",
+      "alt": "統計（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/jansuko/c46a4d57.png",
+      "alt": "ユーザー一覧（PC）",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/jansuko/087a5fcf.png",
+      "alt": "ホーム（モバイル）",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/jansuko/4acb2fdc.png",
+      "alt": "統計（モバイル）",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 6
+}

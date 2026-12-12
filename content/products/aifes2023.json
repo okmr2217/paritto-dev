@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "aifes2023",
+  "name": "あいフェス",
+  "description": "愛知県内の高校の文化祭を調べられるサイト。最盛期は月間約1万PV",
+  "longDescription": "同年代の友人と企画して文化祭の情報収集やSNSアカウントの投稿など役割分担をして自分は開発を担当しました。\r\n\r\n多くの高校生から関心を集められるサイトにするために各高校ごとにいいねやコメント機能をつけたり高校のランキング表示などを作りました。\r\n\r\nSEO対策、SNSの投稿なども行いPVを増やすための工夫を行い、ピーク時には月間約1万PVを獲得しました。（現在でも「あいフェス」や「○○高校 文化祭」などで検索すると表示されます）",
+  "category": "SITE",
+  "status": "ENDED",
+  "statusHistory": [
+    {
+      "from": "PAUSED",
+      "to": "ENDED",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "PAUSED",
+      "at": "2024-11-01",
+      "note": "イベント終了に伴い公開停止"
+    },
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2024-05-01",
+      "note": "公開"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2024-01-17",
+      "note": "文化祭サイト制作開始"
+    }
+  ],
+  "stacks": ["WordPress"],
+  "repositoryUrl": "https://github.com/okmr2217/aifes2023",
+  "productUrl": null,
+  "startedAt": null,
+  "releasedAt": "2024-05-01",
+  "themeColor": "#6366F1",
+  "icon": "/products/aifes2023/icon.jpg",
+  "images": [
+    {
+      "src": "/products/aifes2023/41f542ff.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/aifes2023/9c67d25d.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/aifes2023/7fbdb408.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/aifes2023/229d1267.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/aifes2023/2ffec7d4.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 7
+}

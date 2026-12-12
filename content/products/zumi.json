@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "zumi",
+  "name": "ZUMI",
+  "description": "定期的な義務的な活動（ゴミ出し・お風呂など）をリマインド・記録する。「済」の朱印をワンタップで押す",
+  "longDescription": null,
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "IDEA",
+      "to": "ACTIVE",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    }
+  ],
+  "stacks": ["Next.js", "PWA", "Turborepo"],
+  "repositoryUrl": "https://github.com/okmr2217/zumi",
+  "productUrl": "https://zumi.paritto.dev/",
+  "startedAt": "2026-08-25",
+  "releasedAt": null,
+  "themeColor": null,
+  "icon": null,
+  "images": [
+    {
+      "src": "/products/zumi/efda761e.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/zumi/844a6b9b.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/zumi/9f6a32c8.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/zumi/2fc11b64.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/zumi/238c7a68.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/zumi/64efb178.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    }
+  ],
+  "order": 1
+}

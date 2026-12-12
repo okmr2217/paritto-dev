@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "launchpad",
+  "name": "Launchpad",
+  "description": "複数の個人開発プロダクトのステータス・リリース履歴・タスクを一元管理するアプリ。ブログの DB も兼ねる",
+  "longDescription": "個人開発プロダクトを横断管理するダッシュボード。各プロダクトのステータス管理・リリースノート・DevTask・画像を一元管理し、技術ブログ「パリッと開発日記」の DB としても機能する。複数プロダクトを抱える個人開発者の進捗把握を支援する。",
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2026-03-27"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2026-03-26",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Prisma", "Supabase", "Better Auth", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/launchpad",
+  "productUrl": "https://launchpad.paritto.dev/",
+  "startedAt": "2026-03-26",
+  "releasedAt": "2026-03-27",
+  "themeColor": "#6366F1",
+  "icon": "/products/launchpad/icon.png",
+  "images": [
+    {
+      "src": "/products/launchpad/c6e74cbe.png",
+      "alt": "プロダクト一覧",
+      "device": "pc",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/launchpad/d4ba0eac.png",
+      "alt": "プロダクト 概要",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/launchpad/aa95d63e.png",
+      "alt": "プロダクト タスク",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/launchpad/71c7641a.png",
+      "alt": "プロダクト 画像",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/launchpad/93da1cec.png",
+      "alt": "プロダクト リリースノート",
+      "device": "other",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/launchpad/bbd9aa15.png",
+      "alt": "プロダクト 設定",
+      "device": "pc",
+      "thumbnail": false
+    }
+  ],
+  "order": 4
+}

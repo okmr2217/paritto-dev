@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "clipnote",
+  "name": "Clipnote",
+  "description": "AIとのやり取りで生成した HTML / Markdown / テキストを保存・公開管理するツール（AIとつながるメモ帳）",
+  "longDescription": "AIとのやり取りで生成したHTML/Markdown/プレーンテキストを保存・公開管理するツール。",
+  "category": "APP",
+  "status": "ACTIVE",
+  "statusHistory": [
+    {
+      "from": "IDEA",
+      "to": "ACTIVE",
+      "at": "2026-09-01"
+    }
+  ],
+  "stacks": ["Cloudflare Workers", "Cloudflare D1", "Turborepo", "pnpm", "MCP"],
+  "repositoryUrl": "https://github.com/okmr2217/clipnote",
+  "productUrl": "https://clipnote.paritto.dev/",
+  "startedAt": "2026-08-04",
+  "releasedAt": "2026-09-01",
+  "themeColor": "#C1503A",
+  "icon": "/products/clipnote/icon.png",
+  "images": [
+    {
+      "src": "/products/clipnote/55973c70.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/272e97b5.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/727e6c7b.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/90974047.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/b9ebed17.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/860ddce0.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/clipnote/83180b97.png",
+      "alt": "",
+      "device": "pc",
+      "thumbnail": false
+    }
+  ],
+  "order": 0
+}

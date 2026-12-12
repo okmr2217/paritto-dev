@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "peak-log",
+  "name": "Peak Log",
+  "description": "「楽しかった・興奮した・やりきった」というピーク体験を記録するログアプリ",
+  "longDescription": "登山・マラソン・読書など、自分を高揚させたピーク体験を記録するログアプリ。日時・タイトル・感想を記録して振り返ることで、自己成長を実感し次の挑戦へのモチベーションを高められる。",
+  "category": "APP",
+  "status": "ENDED",
+  "statusHistory": [
+    {
+      "from": "ACTIVE",
+      "to": "ENDED",
+      "at": "2026-12-13",
+      "note": "移行時に apps-list の値に合わせた"
+    },
+    {
+      "from": "DEVELOPING",
+      "to": "ACTIVE",
+      "at": "2026-03-17",
+      "note": "正式リリース（v1.0.0）"
+    },
+    {
+      "from": "IDEA",
+      "to": "DEVELOPING",
+      "at": "2026-03-12",
+      "note": "開発開始"
+    }
+  ],
+  "stacks": ["Next.js", "TypeScript", "Prisma", "Supabase", "Better Auth", "Tailwind CSS", "shadcn/ui"],
+  "repositoryUrl": "https://github.com/okmr2217/peak-log",
+  "productUrl": "https://peaklog.paritto.dev/",
+  "startedAt": "2026-03-12",
+  "releasedAt": "2026-03-17",
+  "themeColor": "#7f4cff",
+  "icon": "/products/peak-log/icon.png",
+  "images": [
+    {
+      "src": "/products/peak-log/8b87e273.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": true
+    },
+    {
+      "src": "/products/peak-log/2a374364.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/3caa5be4.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/76a966f4.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/c8661678.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/d60448c9.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/310ee301.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/92c45331.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/b31ad74c.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    },
+    {
+      "src": "/products/peak-log/bdb44b74.png",
+      "alt": "",
+      "device": "mobile",
+      "thumbnail": false
+    }
+  ],
+  "order": 9
+}
