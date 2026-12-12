@@ -10,8 +10,7 @@
     {
       "from": "ACTIVE",
       "to": "ENDED",
-      "at": "2026-12-13",
-      "note": "移行時に apps-list の値に合わせた"
+      "at": "2026-12-13"
     },
     {
       "from": "DEVELOPING",
