@@ -16,26 +16,26 @@ interface Product {
   name: string;
   description: string;
   category: string;
-  status: string;
+  status: string | null;
   iconUrl: string | null;
   themeColor: string | null;
   sortOrder: number;
-  latestVersion: string | null;
-  latestVersionDate: string | null;
-  createdAt: string;
+  updatedAt: string | null;
+  startedAt: string | null;
 }
 
 interface ProductsClientProps {
   products: Product[];
 }
 
-const VALID_CATEGORIES = ["APP", "MCP", "SITE"] as const;
+const VALID_CATEGORIES = ["APP", "SITE", "MCP", "EXTENSION", "LIBRARY", "TOOL", "NOTES", "SAMPLE"] as const;
 const VALID_STATUSES = [
-  "IDEA",
+  "ACTIVE",
   "DEVELOPING",
-  "RELEASED",
-  "MAINTENANCE",
+  "IDEA",
   "PAUSED",
+  "ENDED",
+  "ABANDONED",
 ] as const;
 const VALID_VIEWS = ["grid", "table"] as const;
 const VALID_SORTS = ["order", "updated", "created"] as const;
@@ -47,18 +47,12 @@ type SortOrder = (typeof VALID_SORTS)[number];
 
 const CATEGORY_FILTERS: { label: string; value: Category | null }[] = [
   { label: "すべて", value: null },
-  { label: CATEGORY_LABELS.APP, value: "APP" },
-  { label: CATEGORY_LABELS.MCP, value: "MCP" },
-  { label: CATEGORY_LABELS.SITE, value: "SITE" },
+  ...VALID_CATEGORIES.map((value) => ({ label: CATEGORY_LABELS[value], value })),
 ];
 
 const STATUS_FILTERS: { label: string; value: Status | null }[] = [
   { label: "すべて", value: null },
-  { label: STATUS_LABELS.RELEASED, value: "RELEASED" },
-  { label: STATUS_LABELS.DEVELOPING, value: "DEVELOPING" },
-  { label: STATUS_LABELS.MAINTENANCE, value: "MAINTENANCE" },
-  { label: STATUS_LABELS.IDEA, value: "IDEA" },
-  { label: STATUS_LABELS.PAUSED, value: "PAUSED" },
+  ...VALID_STATUSES.map((value) => ({ label: STATUS_LABELS[value], value })),
 ];
 
 function parseCategory(value: string | null): Category | null {
@@ -158,21 +152,18 @@ function TableRow({ product }: TableRowProps) {
       </td>
       {/* Status */}
       <td className="px-4 py-3">
-        <span
-          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400"}`}
-        >
-          {STATUS_LABELS[product.status] ?? product.status}
-        </span>
+        {product.status && (
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400"}`}
+          >
+            {STATUS_LABELS[product.status] ?? product.status}
+          </span>
+        )}
       </td>
-      {/* Latest version + date */}
+      {/* Date */}
       <td className="px-4 py-3">
-        {product.latestVersion ? (
-          <div className="space-y-0.5">
-            <span className="text-sm font-mono text-foreground">{product.latestVersion}</span>
-            {product.latestVersionDate && (
-              <p className="text-xs text-muted-foreground">{formatDate(product.latestVersionDate)}</p>
-            )}
-          </div>
+        {product.updatedAt ? (
+          <span className="text-sm text-muted-foreground">{formatDate(product.updatedAt)}</span>
         ) : (
           <span className="text-sm text-muted-foreground">—</span>
         )}
@@ -252,12 +243,13 @@ export function ProductsClient({ products }: ProductsClientProps) {
       if (sortOrder === "order") {
         return a.sortOrder - b.sortOrder;
       }
-      if (sortOrder === "created") {
-        return b.createdAt > a.createdAt ? 1 : -1;
-      }
-      // updated: sort by latest release date, fall back to createdAt
-      const aDate = a.latestVersionDate ?? a.createdAt;
-      const bDate = b.latestVersionDate ?? b.createdAt;
+      // created / updated: 新しい順。日付が無いものは末尾
+      const key = sortOrder === "created" ? "startedAt" : "updatedAt";
+      const aDate = a[key];
+      const bDate = b[key];
+      if (aDate === bDate) return 0;
+      if (!aDate) return 1;
+      if (!bDate) return -1;
       return bDate > aDate ? 1 : -1;
     });
     return result;
@@ -298,7 +290,7 @@ export function ProductsClient({ products }: ProductsClientProps) {
           >
             <option value="order">並び順</option>
             <option value="updated">更新順</option>
-            <option value="created">公開順</option>
+            <option value="created">開始順</option>
           </select>
 
           {/* View mode toggle (PC only) */}
@@ -382,7 +374,7 @@ export function ProductsClient({ products }: ProductsClientProps) {
                       ステータス
                     </th>
                     <th className="px-4 py-2.5 text-left text-xs font-medium text-muted-foreground">
-                      最新バージョン
+                      公開日
                     </th>
                   </tr>
                 </thead>
@@ -406,8 +398,7 @@ export function ProductsClient({ products }: ProductsClientProps) {
                   description={product.description}
                   category={product.category}
                   status={product.status}
-                  latestVersion={product.latestVersion}
-                  latestVersionDate={product.latestVersionDate}
+                  date={product.updatedAt}
                   iconUrl={product.iconUrl}
                   themeColor={product.themeColor}
                 />

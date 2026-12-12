@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 const footerLinks = [
-  { href: "/releases", label: "Releases" },
   { href: "/about", label: "About" },
   { href: "/philosophy", label: "Philosophy" },
 ];

@@ -5,11 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface ProductImage {
-  id: string;
-  url: string;
-  alt: string | null;
-}
+import type { ProductImage } from "@/lib/products";
 
 interface ProductImageSliderProps {
   images: ProductImage[];
@@ -77,10 +73,10 @@ export function ProductImageSlider({ images, productName }: ProductImageSliderPr
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
           {images.map((img, i) => (
-            <div key={img.id} className="relative flex-shrink-0 w-full h-full">
+            <div key={img.src} className="relative flex-shrink-0 w-full h-full">
               <Image
-                src={img.url}
-                alt={img.alt ?? productName}
+                src={img.src}
+                alt={img.alt || productName}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 66vw"
@@ -140,7 +136,7 @@ export function ProductImageSlider({ images, productName }: ProductImageSliderPr
         <div className="hidden md:flex gap-2 overflow-x-auto pb-1">
           {images.map((img, i) => (
             <button
-              key={img.id}
+              key={img.src}
               onClick={() => setCurrentIndex(i)}
               className={cn(
                 "relative flex-shrink-0 w-16 h-12 rounded overflow-hidden border-2 transition-all",
@@ -151,8 +147,8 @@ export function ProductImageSlider({ images, productName }: ProductImageSliderPr
               aria-label={`画像${i + 1}を表示`}
             >
               <Image
-                src={img.url}
-                alt={img.alt ?? productName}
+                src={img.src}
+                alt={img.alt || productName}
                 fill
                 className="object-cover"
                 sizes="64px"
@@ -176,8 +172,8 @@ export function ProductImageSlider({ images, productName }: ProductImageSliderPr
             onClick={(e) => e.stopPropagation()}
           >
             <Image
-              src={currentImage.url}
-              alt={currentImage.alt ?? productName}
+              src={currentImage.src}
+              alt={currentImage.alt || productName}
               width={1280}
               height={800}
               className="max-w-[90vw] max-h-[85vh] w-auto h-auto rounded-lg"

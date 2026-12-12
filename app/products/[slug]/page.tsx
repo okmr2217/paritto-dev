@@ -1,15 +1,9 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import remarkGfm from "remark-gfm";
-import remarkRehype from "remark-rehype";
-import rehypeStringify from "rehype-stringify";
-import { prisma } from "@/lib/prisma";
+import { getProduct, getProducts } from "@/lib/products";
 import { getAllPosts } from "@/lib/posts";
 import { PostCard } from "@/components/post-card";
-import { ReleaseCard } from "@/components/release-card";
 import { ScreenshotGallery } from "@/components/product/screenshot-gallery";
 import { getFeaturedProduct } from "@/lib/featured-products";
 import {
@@ -19,57 +13,30 @@ import {
   CATEGORY_COLORS,
 } from "@/lib/product-constants";
 
-export const revalidate = 60;
-
-async function processMarkdown(content: string): Promise<string> {
-  const result = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkRehype)
-    .use(rehypeStringify)
-    .process(content);
-  return result.toString();
-}
-
 const STATUS_DOT_COLORS: Record<string, string> = {
   IDEA: "bg-slate-400",
   DEVELOPING: "bg-blue-500",
-  RELEASED: "bg-green-500",
-  MAINTENANCE: "bg-yellow-500",
+  ACTIVE: "bg-green-500",
   PAUSED: "bg-red-500",
+  ENDED: "bg-gray-400",
+  ABANDONED: "bg-stone-400",
 };
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function getProduct(slug: string) {
-  return prisma.product.findFirst({
-    where: { slug, isPublic: true },
-    include: {
-      images: { orderBy: { sortOrder: "asc" } },
-      releases: {
-        where: { isDraft: false },
-        orderBy: { releaseDate: "desc" },
-      },
-      statusHistory: { orderBy: { createdAt: "desc" } },
-    },
-  });
-}
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  const products = await prisma.product.findMany({
-    where: { isPublic: true },
-    select: { slug: true },
-  });
-  return products.map((p) => ({ slug: p.slug }));
+export function generateStaticParams() {
+  return getProducts().map((p) => ({ slug: p.id }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProduct(slug);
+  const product = getProduct(slug);
 
   if (!product) {
     return { title: "制作物が見つかりません" };
@@ -92,7 +59,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = await getProduct(slug);
+  const product = getProduct(slug);
 
   if (!product) {
     notFound();
@@ -102,20 +69,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const relatedPosts = allPosts.filter((post) => post.productSlug === slug);
 
   const hasImages = product.images.length > 0;
-  const featured = getFeaturedProduct(product.slug);
-
-  const releasesWithHtml = await Promise.all(
-    product.releases.map(async (r) => ({
-      ...r,
-      contentHtml: r.content ? await processMarkdown(r.content) : "",
-      releaseDate: r.releaseDate.toISOString(),
-    })),
-  );
+  const featured = getFeaturedProduct(product.id);
 
   const productInfo = {
-    slug: product.slug,
+    slug: product.id,
     name: product.name,
-    iconUrl: product.iconUrl,
+    iconUrl: product.icon,
     themeColor: product.themeColor,
   };
 
@@ -131,11 +90,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
           >
             {CATEGORY_LABELS[product.category] ?? product.category}
           </span>
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
-          >
-            {STATUS_LABELS[product.status] ?? product.status}
-          </span>
+          {product.status && (
+            <span
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
+            >
+              {STATUS_LABELS[product.status] ?? product.status}
+            </span>
+          )}
         </div>
 
         {/* Title */}
@@ -244,29 +205,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* ── 3. Release Notes ────────────────────────────────── */}
-      {releasesWithHtml.length > 0 && (
-        <section>
-          <SectionHeading>リリースノート</SectionHeading>
-          <div className="space-y-2">
-            {releasesWithHtml.map((release, index) => (
-              <ReleaseCard
-                key={release.id}
-                version={release.version}
-                type={release.type}
-                releaseDate={release.releaseDate}
-                title={release.title}
-                contentHtml={release.contentHtml}
-                showContent
-                defaultOpen={index === 0}
-                showProduct={false}
-                product={productInfo}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* ── 4. Related Posts ────────────────────────────────── */}
       {relatedPosts.length > 0 && (
         <section>
@@ -285,24 +223,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <SectionHeading>ステータス履歴</SectionHeading>
           <div className="relative pl-6 space-y-6">
             <div className="absolute left-2 top-0 bottom-0 w-px bg-border" />
-            {product.statusHistory.map((entry) => (
-              <div key={entry.id} className="relative">
+            {product.statusHistory.map((entry, i) => (
+              <div key={`${entry.at}-${i}`} className="relative">
                 <div
-                  className={`absolute -left-4 top-1 w-2.5 h-2.5 rounded-full ring-2 ring-background ${STATUS_DOT_COLORS[entry.to] ?? "bg-gray-400"}`}
+                  className={`absolute -left-4 top-1 w-2.5 h-2.5 rounded-full ring-2 ring-background ${(entry.to && STATUS_DOT_COLORS[entry.to]) || "bg-gray-400"}`}
                 />
                 <div className="space-y-1">
                   <p className="text-sm text-foreground">
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium mr-1 ${STATUS_COLORS[entry.to] ?? "bg-gray-100 text-gray-700"}`}
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium mr-1 ${(entry.to && STATUS_COLORS[entry.to]) || "bg-gray-100 text-gray-700"}`}
                     >
-                      {STATUS_LABELS[entry.to] ?? entry.to}
+                      {(entry.to && STATUS_LABELS[entry.to]) ?? entry.to ?? "なし"}
                     </span>
-                    <span className="text-muted-foreground text-xs">
-                      ← {STATUS_LABELS[entry.from] ?? entry.from}
-                    </span>
+                    {entry.from && (
+                      <span className="text-muted-foreground text-xs">
+                        ← {STATUS_LABELS[entry.from] ?? entry.from}
+                      </span>
+                    )}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {new Date(entry.createdAt).toLocaleString("ja-JP")}
+                    {new Date(entry.at).toLocaleDateString("ja-JP")}
                   </p>
                   {entry.note && (
                     <p className="text-sm text-muted-foreground">

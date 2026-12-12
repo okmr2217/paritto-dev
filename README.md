@@ -20,6 +20,11 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Products のデータ
+
+Products（`/products`）は DB を使わず、ビルド時に `content/products/*.json` と `public/products/<id>/` を読んで静的に生成します。
+これらは Launchpad の「書き出し」が作るファイルです（直接は編集しない）。更新したら commit して push します。`DATABASE_URL` などの環境変数は不要です。
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -3,9 +3,7 @@ import { Suspense } from "react";
 import { getAllPosts } from "@/lib/posts";
 import { Search } from "@/components/search";
 import { PageHero } from "@/components/page-hero";
-import { prisma } from "@/lib/prisma";
-
-export const revalidate = 60;
+import { getProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,13 +11,11 @@ export const metadata: Metadata = {
     "Next.js・React・TypeScript などモダンなフロントエンド技術を使った個人開発の記録・技術メモを発信しています。",
 };
 
-export default async function BlogPage() {
+export default function BlogPage() {
   const posts = getAllPosts();
-  const products = await prisma.product.findMany({
-    where: { isPublic: true },
-    select: { slug: true, name: true, iconUrl: true, themeColor: true },
-  });
-  const productMap = Object.fromEntries(products.map((p: typeof products[number]) => [p.slug, p]));
+  const productMap = Object.fromEntries(
+    getProducts().map((p) => [p.id, { slug: p.id, name: p.name, iconUrl: p.icon, themeColor: p.themeColor }]),
+  );
 
   return (
     <div className="space-y-8 pt-6">

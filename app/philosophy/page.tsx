@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleContent } from "@/components/article-content";
 import { PageHero } from "@/components/page-hero";
-import { prisma } from "@/lib/prisma";
+import { getProducts } from "@/lib/products";
 import { STATUS_COLORS, STATUS_LABELS } from "@/lib/product-constants";
 
 const DESCRIPTION =
@@ -51,21 +51,8 @@ async function getPhilosophyContent(): Promise<string> {
 }
 
 export default async function PhilosophyPage() {
-  const [contentHtml, products] = await Promise.all([
-    getPhilosophyContent(),
-    prisma.product.findMany({
-      where: { isPublic: true, status: { in: ["RELEASED", "MAINTENANCE", "DEVELOPING"] } },
-      orderBy: { sortOrder: "asc" },
-      select: {
-        slug: true,
-        name: true,
-        description: true,
-        status: true,
-        iconUrl: true,
-        themeColor: true,
-      },
-    }),
-  ]);
+  const contentHtml = await getPhilosophyContent();
+  const products = getProducts().filter((p) => p.status === "ACTIVE" || p.status === "DEVELOPING");
 
   return (
     <div className="space-y-12 pt-6">
@@ -91,8 +78,8 @@ export default async function PhilosophyPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {products.map((product) => (
                 <Link
-                  key={product.slug}
-                  href={`/products/${product.slug}`}
+                  key={product.id}
+                  href={`/products/${product.id}`}
                   className="group flex gap-4 p-4 bg-card border border-border rounded-lg hover:border-accent transition-all duration-200"
                 >
                   <div
@@ -104,10 +91,10 @@ export default async function PhilosophyPage() {
                       color: product.themeColor ?? undefined,
                     }}
                   >
-                    {product.iconUrl ? (
+                    {product.icon ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={product.iconUrl}
+                        src={product.icon}
                         alt={product.name}
                         className="w-9 h-9 object-contain"
                       />
@@ -118,9 +105,9 @@ export default async function PhilosophyPage() {
 
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[product.status ?? ""] ?? "bg-gray-100 text-gray-700"}`}
                     >
-                      {STATUS_LABELS[product.status] ?? product.status}
+                      {STATUS_LABELS[product.status ?? ""] ?? product.status}
                     </span>
                     <h3 className="font-semibold font-heading leading-snug group-hover:text-accent transition-colors">
                       {product.name}

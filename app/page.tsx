@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
-import { prisma } from "@/lib/prisma";
+import { getProducts } from "@/lib/products";
 import { STATUS_LABELS, STATUS_COLORS } from "@/lib/product-constants";
 import { PostCard } from "@/components/post-card";
 import { PROFILE_LINKS } from "@/lib/constants";
@@ -23,30 +23,17 @@ const PROFILE_FACTS = [
   { label: "趣味", value: "都市地理、個人開発、チェス" },
 ];
 
-export default async function Home() {
+export default function Home() {
   const posts = getAllPosts();
   const recentPosts = posts.slice(0, 8);
 
   // 公開プロダクト（ZUMI / Clipnote / ツケカン）はバナーで出すので、
   // 「ほかの制作物」からは外す（lib/featured-products.ts）
-  const otherProducts = await prisma.product.findMany({
-    where: { isPublic: true, slug: { notIn: [...FEATURED_SLUGS] } },
-    orderBy: { sortOrder: "asc" },
-    select: {
-      slug: true,
-      name: true,
-      description: true,
-      status: true,
-      iconUrl: true,
-      themeColor: true,
-    },
-  });
-
-  const allProductsForMap = await prisma.product.findMany({
-    where: { isPublic: true },
-    select: { slug: true, name: true, iconUrl: true, themeColor: true },
-  });
-  const productMap = Object.fromEntries(allProductsForMap.map((p) => [p.slug, p]));
+  const allProducts = getProducts();
+  const otherProducts = allProducts.filter((p) => !FEATURED_SLUGS.includes(p.id));
+  const productMap = Object.fromEntries(
+    allProducts.map((p) => [p.id, { slug: p.id, name: p.name, iconUrl: p.icon, themeColor: p.themeColor }]),
+  );
 
   return (
     <div className="space-y-14">
@@ -142,8 +129,8 @@ export default async function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {otherProducts.map((product) => (
                 <Link
-                  key={product.slug}
-                  href={`/products/${product.slug}`}
+                  key={product.id}
+                  href={`/products/${product.id}`}
                   className="group flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2.5 hover:border-foreground/30 transition-colors"
                 >
                   <div
@@ -155,10 +142,10 @@ export default async function Home() {
                       color: product.themeColor ?? undefined,
                     }}
                   >
-                    {product.iconUrl ? (
+                    {product.icon ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={product.iconUrl}
+                        src={product.icon}
                         alt=""
                         className="w-6 h-6 object-contain"
                       />
@@ -172,9 +159,9 @@ export default async function Home() {
                         {product.name}
                       </span>
                       <span
-                        className={`shrink-0 inline-flex items-center rounded-full px-1.5 py-px text-[10px] font-medium ${STATUS_COLORS[product.status] ?? "bg-gray-100 text-gray-700"}`}
+                        className={`shrink-0 inline-flex items-center rounded-full px-1.5 py-px text-[10px] font-medium ${STATUS_COLORS[product.status ?? ""] ?? "bg-gray-100 text-gray-700"}`}
                       >
-                        {STATUS_LABELS[product.status] ?? product.status}
+                        {STATUS_LABELS[product.status ?? ""] ?? product.status}
                       </span>
                     </div>
                     {product.description && (

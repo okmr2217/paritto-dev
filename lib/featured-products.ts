@@ -1,11 +1,11 @@
 /**
  * LP・利用規約・プライバシーポリシーまで揃えて公開しているプロダクト。
  *
- * ほかの制作物は launchpad の DB（Product テーブル）から一覧を出すが、
+ * ほかの制作物は launchpad が書き出した content/products/ から一覧を出すが、
  * この3つはバナーのコピー・配色を各 LP に合わせて作り込むため、
  * 中身は paritto.dev 側（components/featured/）に持つ。
  *
- * `slug` は DB の Product.slug と揃える。一覧ではこの slug の
+ * `slug` は content/products/<id>.json の id と揃える。一覧ではこの slug の
  * プロダクトをバナー側に寄せ、カード一覧からは外す。
  */
 export type FeaturedProductSlug = "zumi" | "clipnote" | "tukekan";

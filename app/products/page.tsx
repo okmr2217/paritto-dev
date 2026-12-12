@@ -1,69 +1,42 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { prisma } from "@/lib/prisma";
+import { getProducts, getUpdatedAt } from "@/lib/products";
 import { PageHero } from "@/components/page-hero";
 import { ProductsClient } from "./products-client";
 import { FEATURED_SLUGS } from "@/lib/featured-products";
 import { FeaturedBanners } from "@/components/featured/featured-banners";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "個人開発した Web アプリやツールの一覧。各プロダクトの概要・ステータス・リリース履歴を確認できます。",
+    "個人開発した Web アプリやツールの一覧。各プロダクトの概要・ステータス・履歴を確認できます。",
 };
 
-export default async function ProductsPage() {
-  const products = await prisma.product.findMany({
-    where: { isPublic: true },
-    orderBy: { sortOrder: "asc" },
-    select: {
-      slug: true,
-      name: true,
-      description: true,
-      category: true,
-      status: true,
-      iconUrl: true,
-      themeColor: true,
-      sortOrder: true,
-      createdAt: true,
-      releases: {
-        where: { isDraft: false },
-        orderBy: { releaseDate: "desc" },
-        take: 1,
-        select: { version: true, releaseDate: true },
-      },
-    },
-  });
+export default function ProductsPage() {
+  const products = getProducts();
 
   const stats = {
     total: products.length,
-    released: products.filter((p) =>
-      ["RELEASED", "MAINTENANCE"].includes(p.status),
-    ).length,
-    developing: products.filter((p) =>
-      ["DEVELOPING", "IDEA"].includes(p.status),
-    ).length,
+    released: products.filter((p) => p.status === "ACTIVE").length,
+    developing: products.filter((p) => p.status === "DEVELOPING" || p.status === "IDEA").length,
   };
 
   // 公開プロダクトは上のバナーで出すので、一覧（フィルタ・テーブル）からは外す
   const serializedProducts = products
-    .filter((p) => !FEATURED_SLUGS.includes(p.slug))
+    .filter((p) => !FEATURED_SLUGS.includes(p.id))
     .map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    description: p.description,
-    category: p.category as string,
-    status: p.status as string,
-    iconUrl: p.iconUrl ?? null,
-    themeColor: p.themeColor ?? null,
-    sortOrder: p.sortOrder,
-    latestVersion: p.releases[0]?.version ?? null,
-    latestVersionDate: p.releases[0]?.releaseDate.toISOString() ?? null,
-    createdAt: p.createdAt.toISOString(),
-  }));
+      slug: p.id,
+      name: p.name,
+      description: p.description,
+      category: p.category as string,
+      status: p.status as string | null,
+      iconUrl: p.icon,
+      themeColor: p.themeColor,
+      sortOrder: p.order,
+      updatedAt: getUpdatedAt(p),
+      startedAt: p.startedAt,
+    }));
 
   return (
     <div className="space-y-8 pt-6">
@@ -80,7 +53,7 @@ export default async function ProductsPage() {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/30 px-3 py-1 text-xs text-green-700 dark:text-green-400">
             <span className="font-semibold">{stats.released}</span>
-            リリース済
+            運用中
           </span>
           {stats.developing > 0 && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1 text-xs text-blue-700 dark:text-blue-400">
@@ -97,7 +70,7 @@ export default async function ProductsPage() {
           title="公開中のプロダクト"
           description="LP・利用規約・プライバシーポリシーを整えて、一般公開しているプロダクトです。"
         />
-        <FeaturedBanners detailSlugs={products.map((p) => p.slug)} />
+        <FeaturedBanners detailSlugs={products.map((p) => p.id)} />
       </section>
 
       {/* Filter and grid (client) — break out of padding for wider layout */}

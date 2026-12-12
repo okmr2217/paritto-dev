@@ -11,11 +11,10 @@ interface ProductCardProps {
   name: string;
   description: string | null;
   category: string;
-  status: string;
+  status: string | null;
   iconUrl: string | null;
   themeColor: string | null;
-  latestVersion?: string | null;
-  latestVersionDate?: string | null;
+  date?: string | null;
   compact?: boolean;
 }
 
@@ -27,8 +26,7 @@ export function ProductCard({
   status,
   iconUrl,
   themeColor,
-  latestVersion,
-  latestVersionDate,
+  date,
   compact = false,
 }: ProductCardProps) {
 
@@ -74,11 +72,13 @@ export function ProductCard({
             >
               {CATEGORY_LABELS[category] ?? category}
             </span>
-            <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[status] ?? "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400"}`}
-            >
-              {STATUS_LABELS[status] ?? status}
-            </span>
+            {status && (
+              <span
+                className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[status] ?? "bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400"}`}
+              >
+                {STATUS_LABELS[status] ?? status}
+              </span>
+            )}
           </div>
         </div>
 
@@ -96,19 +96,12 @@ export function ProductCard({
           </p>
         )}
 
-        {/* Latest version */}
-        {!compact && (latestVersion || latestVersionDate) && (
+        {/* Date */}
+        {!compact && date && (
           <div className="pt-0.5 border-t border-border/50 flex items-center gap-2 pt-1.5">
-            {latestVersion && (
-              <span className="inline-flex items-center rounded px-1.5 py-0.5 text-xs bg-muted text-muted-foreground font-mono">
-                {latestVersion}
-              </span>
-            )}
-            {latestVersionDate && (
-              <span className="text-xs text-muted-foreground">
-                {new Date(latestVersionDate).toLocaleDateString("ja-JP")}
-              </span>
-            )}
+            <span className="text-xs text-muted-foreground">
+              {new Date(date).toLocaleDateString("ja-JP")}
+            </span>
           </div>
         )}
       </div>

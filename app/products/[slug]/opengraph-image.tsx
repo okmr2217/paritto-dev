@@ -1,9 +1,10 @@
 import { ImageResponse } from 'next/og'
-import { prisma } from '@/lib/prisma'
+import fs from 'fs/promises'
+import path from 'path'
+import { getProduct, getProducts } from '@/lib/products'
 
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
-export const revalidate = 60
 
 async function loadFont(weight: 400 | 700): Promise<ArrayBuffer> {
   const css = await fetch(
@@ -22,63 +23,58 @@ async function loadFont(weight: 400 | 700): Promise<ArrayBuffer> {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  IDEA: '構想中',
+  IDEA: '構想',
   DEVELOPING: '開発中',
-  RELEASED: 'リリース済',
-  MAINTENANCE: 'メンテナンス',
-  PAUSED: '休止中',
+  ACTIVE: '運用中',
+  PAUSED: '休止',
+  ENDED: '終了',
+  ABANDONED: '廃案',
 }
 
 const STATUS_BADGE: Record<string, { bg: string; text: string; border: string }> = {
   IDEA: { bg: '#f8fafc', text: '#475569', border: '#e2e8f0' },
   DEVELOPING: { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe' },
-  RELEASED: { bg: '#f0fdf4', text: '#15803d', border: '#bbf7d0' },
-  MAINTENANCE: { bg: '#fefce8', text: '#854d0e', border: '#fef08a' },
+  ACTIVE: { bg: '#f0fdf4', text: '#15803d', border: '#bbf7d0' },
   PAUSED: { bg: '#fef2f2', text: '#b91c1c', border: '#fecaca' },
+  ENDED: { bg: '#f3f4f6', text: '#4b5563', border: '#d1d5db' },
+  ABANDONED: { bg: '#f5f5f4', text: '#57534e', border: '#d6d3d1' },
 }
 
-export async function generateStaticParams() {
-  const products = await prisma.product.findMany({
-    where: { isPublic: true },
-    select: { slug: true },
-  })
-  return products.map((p) => ({ slug: p.slug }))
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getProducts().map((p) => ({ slug: p.id }))
+}
+
+async function loadIcon(icon: string | null): Promise<string | null> {
+  if (!icon) return null
+  try {
+    const buf = await fs.readFile(path.join(process.cwd(), 'public', icon))
+    const ext = path.extname(icon).slice(1).toLowerCase()
+    const mime = ext === 'svg' ? 'image/svg+xml' : ext === 'jpg' ? 'image/jpeg' : `image/${ext}`
+    return `data:${mime};base64,${buf.toString('base64')}`
+  } catch {
+    return null
+  }
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
 
-  const product = await prisma.product.findFirst({
-    where: { slug, isPublic: true },
-    select: {
-      name: true,
-      description: true,
-      iconUrl: true,
-      status: true,
-      stacks: true,
-      releases: {
-        where: { isDraft: false },
-        orderBy: { releaseDate: 'asc' },
-        select: { releaseDate: true },
-      },
-    },
-  })
+  const product = getProduct(slug)
 
   const [fontRegular, fontBold] = await Promise.all([loadFont(400), loadFont(700)])
 
   const name = product?.name ?? 'プロダクト'
   const description = product?.description ?? ''
-  const iconUrl = product?.iconUrl ?? null
-  const status = product?.status ?? 'RELEASED'
+  const iconUrl = await loadIcon(product?.icon ?? null)
+  const status = product?.status ?? null
   const stacks = (product?.stacks ?? []).slice(0, 6)
-  const releases = product?.releases ?? []
-  const releasesCount = releases.length
-  const firstRelease = releases[0] ?? null
-  const d = firstRelease ? new Date(firstRelease.releaseDate) : null
-  const releaseDateStr = d ? `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}` : null
+  const d = product?.releasedAt ? new Date(product.releasedAt) : null
+  const releaseDateStr = d ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}` : null
 
-  const badge = STATUS_BADGE[status] ?? STATUS_BADGE.RELEASED
-  const statusLabel = STATUS_LABELS[status] ?? status
+  const badge = status ? STATUS_BADGE[status] : null
+  const statusLabel = status ? (STATUS_LABELS[status] ?? status) : ''
 
   return new ImageResponse(
     (
@@ -145,6 +141,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 >
                   {name}
                 </div>
+                {badge ? (
                 <div
                   style={{
                     display: 'flex',
@@ -160,6 +157,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 >
                   {statusLabel}
                 </div>
+                ) : null}
               </div>
             </div>
 
@@ -212,40 +210,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               justifyContent: 'center',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                border: '1px solid #e5e7eb',
-                borderRadius: '12px',
-                padding: '20px',
-                backgroundColor: '#ffffff',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  fontSize: '48px',
-                  fontWeight: 700,
-                  color: '#111827',
-                  lineHeight: 1,
-                }}
-              >
-                {String(releasesCount)}
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  fontSize: '15px',
-                  color: '#9ca3af',
-                  marginTop: '8px',
-                }}
-              >
-                リリース
-              </div>
-            </div>
-
             {releaseDateStr ? (
               <div
                 style={{
@@ -278,7 +242,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                     marginTop: '8px',
                   }}
                 >
-                  初回リリース
+                  公開日
                 </div>
               </div>
             ) : null}

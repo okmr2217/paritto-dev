@@ -11,14 +11,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type DeviceType = "PC" | "MOBILE" | "OTHER";
-
-interface ProductImage {
-  id: string;
-  url: string;
-  alt: string | null;
-  deviceType: DeviceType | null;
-}
+import type { ProductImage } from "@/lib/products";
 
 interface ScreenshotGalleryProps {
   images: ProductImage[];
@@ -114,8 +107,8 @@ function Lightbox({
         }}
       >
         <Image
-          src={image.url}
-          alt={image.alt ?? productName}
+          src={image.src}
+          alt={image.alt || productName}
           width={1280}
           height={800}
           className="max-w-[90vw] max-h-[85vh] w-auto h-auto rounded-xl shadow-2xl"
@@ -188,8 +181,8 @@ function PcItem({ image, productName, onClick }: PcItemProps) {
     >
       <div className="absolute inset-0 transition-transform duration-200 group-hover:scale-[1.02]">
         <Image
-          src={image.url}
-          alt={image.alt ?? productName}
+          src={image.src}
+          alt={image.alt || productName}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 85vw, 46vw"
@@ -225,8 +218,8 @@ function MobileItem({ image, productName, onClick }: MobileItemProps) {
     >
       <div className="absolute inset-0 transition-transform duration-200 group-hover:scale-[1.02]">
         <Image
-          src={image.url}
-          alt={image.alt ?? productName}
+          src={image.src}
+          alt={image.alt || productName}
           fill
           className="object-cover"
           sizes="150px"
@@ -286,8 +279,8 @@ export function ScreenshotGallery({
 
   if (images.length === 0) return null;
 
-  const pcImages = images.filter((img) => img.deviceType !== "MOBILE");
-  const mobileImages = images.filter((img) => img.deviceType === "MOBILE");
+  const pcImages = images.filter((img) => img.device !== "mobile");
+  const mobileImages = images.filter((img) => img.device === "mobile");
   const hasBoth = pcImages.length > 0 && mobileImages.length > 0;
 
   if (images.length === 1) {
@@ -299,8 +292,8 @@ export function ScreenshotGallery({
         >
           <div className="absolute inset-0 transition-transform duration-200 group-hover:scale-[1.01]">
             <Image
-              src={images[0].url}
-              alt={images[0].alt ?? productName}
+              src={images[0].src}
+              alt={images[0].alt || productName}
               fill
               className="object-cover"
               sizes="100vw"
@@ -336,7 +329,7 @@ export function ScreenshotGallery({
           <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mobileImages.map((img) => (
               <MobileItem
-                key={img.id}
+                key={img.src}
                 image={img}
                 productName={productName}
                 onClick={() => setLightboxIndex(images.indexOf(img))}
@@ -360,7 +353,7 @@ export function ScreenshotGallery({
           <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent]">
             {pcImages.map((img) => (
               <PcItem
-                key={img.id}
+                key={img.src}
                 image={img}
                 productName={productName}
                 onClick={() => setLightboxIndex(images.indexOf(img))}

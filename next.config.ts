@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
         destination: "/products",
         permanent: true,
       },
+      {
+        source: "/releases",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/products/paritto-feed",
+        destination: "/products/feed",
+        permanent: true,
+      },
     ];
   },
   images: {
@@ -16,11 +26,6 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
         pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.supabase.co",
-        pathname: "/storage/v1/object/public/**",
       },
     ],
   },
